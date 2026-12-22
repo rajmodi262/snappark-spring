@@ -34,6 +34,34 @@ The service runs on port 8080. Run the tests with `./mvnw verify`.
 
 Java 21, Spring Boot, PostgreSQL, Flyway, Testcontainers, Docker, Jenkins, GitHub Actions.
 
+## Data model
+
+```mermaid
+erDiagram
+  parking_slot ||--o{ parking_session : has
+  parking_slot {
+    bigint id
+    varchar slot_number
+    integer floor_no
+    varchar type
+    varchar status
+    varchar held_by
+    timestamp hold_expires_at
+    bigint version
+  }
+  parking_session {
+    bigint id
+    bigint slot_id
+    varchar driver_id
+    varchar vehicle_number
+    varchar vehicle_type
+    timestamp entry_time
+    timestamp exit_time
+    numeric rate_per_hour
+    numeric amount
+  }
+```
+
 ## Limits
 
 - The phone sends its own driver number. A real product would need a signed token.
