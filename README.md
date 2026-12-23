@@ -8,7 +8,7 @@ This is the booking service behind a parking app. A driver scans a QR code, hold
 
 ## The bug that started it
 
-My [first version](https://github.com/rajmodi262/SnapPark-Smart-Parking) kept the holds in memory. When a hold ran out, every waiting driver was told "you won". I put the old logic back as a test: 10 of 32 drivers won the same bay.
+My [first version](https://github.com/rajmodi262/SnapPark-Smart-Parking) kept the holds in memory. When a hold ran out, several waiting drivers could be told "you won". I put the same check-then-write logic into this service as a test: 10 of 32 drivers won the same bay. Why 10? That is the size of the database connection pool. With 20 connections, up to 20 won.
 
 Now the database decides. One conditional update sets the bay to "held", and only one request can match it. All others get a clear "no".
 
@@ -64,7 +64,8 @@ erDiagram
 
 ## Limits
 
-- The phone sends its own driver number. A real product would need a signed token.
+- The phone sends its own driver number, and anyone who knows the number of a stay can read or end it. A real product would need a signed token.
+- The vehicle type comes from the bay. A car on a bike bay pays the bike price.
 - This is the service only. It has no screens.
 - It was never used in a real car park.
 

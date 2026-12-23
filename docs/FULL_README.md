@@ -40,8 +40,8 @@ if (existing != null && existing.isExpired()) {
 }
 ```
 
-When a hold expires, every waiting driver sees it as expired at once, and each one calls `put` and is
-told it won. Keeping the locks in memory also means two server instances would each have their own
+When a hold expires, several waiting drivers can see it as expired at once, and each of them calls `put`
+and is told it won. Keeping the locks in memory also means two server instances would each have their own
 lock table.
 
 Here, each state change is one conditional `UPDATE`. PostgreSQL's row lock picks the winner, and the
